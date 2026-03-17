@@ -1,5 +1,7 @@
 # cyclonedx2report
 
+![PyPI - Version](https://img.shields.io/pypi/v/cyclonedx2report) ![License](https://img.shields.io/pypi/l/cyclonedx2report) ![Python Version](https://img.shields.io/pypi/pyversions/cyclonedx2report) [![PyPI Downloads](https://static.pepy.tech/personalized-badge/cyclonedx2report?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=MAGENTA&left_text=total+downloads)](https://pepy.tech/projects/cyclonedx2report) [![PyPI Downloads](https://static.pepy.tech/personalized-badge/cyclonedx2report?period=monthly&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=ORANGE&left_text=last+month+downloads)](https://pepy.tech/projects/cyclonedx2report) [![Snyk Vulnerabilities for GitHub Repo](https://snyk.io/test/github/gorkalertxundi/cyclonedx2report/badge.svg)](https://snyk.io/test/github/gorkalertxundi/cyclonedx2report)
+
 `cyclonedx2report` is a Python CLI that converts a CycloneDX JSON SBOM into an interactive HTML report. It is the core used on [cyclonedx2report.github.io](https://cyclonedx2report.github.io/).
 
 ## Features
