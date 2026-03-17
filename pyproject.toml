@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cyclonedx2report"
-version = "0.1.0"
+version = "1.0.1"
 description = "CycloneDX JSON to interactive HTML report generator"
 readme = "README.md"
 requires-python = ">=3.9"
