@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="cyclonedx2report.ico" />
+  <link rel="shortcut icon" href="cyclonedx2report.ico" />
+  <title>cyclonedx2report - Report</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131a2e;
+      --card-2: #0f1528;
+      --text: #e6edf7;
+      --muted: #9aa7bf;
+      --border: #26314f;
+      --th-text: #c8d6ef;
+      --th-bg: #121a31;
+
+      --sev-critical-bg: rgba(255,77,109,.2);
+      --sev-critical-text: #ff8aa0;
+      --sev-high-bg: rgba(255,138,61,.2);
+      --sev-high-text: #ffb17c;
+      --sev-medium-bg: rgba(255,209,102,.2);
+      --sev-medium-text: #ffe199;
+      --sev-low-bg: rgba(103,232,249,.2);
+      --sev-low-text: #a5f3fc;
+      --sev-info-bg: rgba(139,156,255,.2);
+      --sev-info-text: #c5d0ff;
+      --sev-unknown-bg: rgba(160,174,192,.2);
+      --sev-unknown-text: #d0d7e4;
+
+      --src-nvd-bg: rgba(255,77,109,.2);
+      --src-nvd-text: #ff8aa0;
+      --src-github-bg: rgba(139,156,255,.2);
+      --src-github-text: #c5d0ff;
+      --src-internal-bg: rgba(72,187,120,.22);
+      --src-internal-text: #b7f7c8;
+      --src-other-bg: rgba(160,174,192,.2);
+      --src-other-text: #d0d7e4;
+
+      --type-application-bg: rgba(124,92,255,.22);
+      --type-application-text: #d8ccff;
+      --type-library-bg: rgba(100,181,255,.22);
+      --type-library-text: #c9e7ff;
+      --type-service-bg: rgba(72,187,120,.22);
+      --type-service-text: #b7f7c8;
+      --type-unknown-bg: rgba(160,174,192,.2);
+      --type-unknown-text: #d0d7e4;
+
+      --lic-permissive-bg: rgba(72,187,120,.22);
+      --lic-permissive-text: #b7f7c8;
+      --lic-notice-bg: rgba(100,181,255,.22);
+      --lic-notice-text: #c9e7ff;
+      --lic-copyleft-bg: rgba(255,138,61,.22);
+      --lic-copyleft-text: #ffd0ab;
+      --lic-restricted-bg: rgba(255,77,109,.22);
+      --lic-restricted-text: #ffb0c0;
+      --lic-unknown-bg: rgba(160,174,192,.2);
+      --lic-unknown-text: #d0d7e4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1c2b50 0%, transparent 60%),
+                  radial-gradient(1000px 500px at 100% 0%, #2d1f5a 0%, transparent 60%),
+                  var(--bg);
+      color: var(--text);
+    }
+    body.light {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --card-2: #f8fbff;
+      --text: #152033;
+      --muted: #5b6b86;
+      --border: #dbe3f0;
+      --th-text: #21314f;
+      --th-bg: #eef3fb;
+
+      --sev-critical-bg: rgba(214,45,79,.14);
+      --sev-critical-text: #9f1239;
+      --sev-high-bg: rgba(217,119,6,.14);
+      --sev-high-text: #92400e;
+      --sev-medium-bg: rgba(202,138,4,.14);
+      --sev-medium-text: #854d0e;
+      --sev-low-bg: rgba(2,132,199,.14);
+      --sev-low-text: #0c4a6e;
+      --sev-info-bg: rgba(79,70,229,.14);
+      --sev-info-text: #3730a3;
+      --sev-unknown-bg: rgba(100,116,139,.14);
+      --sev-unknown-text: #334155;
+
+      --src-nvd-bg: rgba(214,45,79,.14);
+      --src-nvd-text: #9f1239;
+      --src-github-bg: rgba(79,70,229,.14);
+      --src-github-text: #3730a3;
+      --src-internal-bg: rgba(22,163,74,.14);
+      --src-internal-text: #166534;
+      --src-other-bg: rgba(100,116,139,.14);
+      --src-other-text: #334155;
+
+      --type-application-bg: rgba(124,92,255,.14);
+      --type-application-text: #4c1d95;
+      --type-library-bg: rgba(91,141,239,.14);
+      --type-library-text: #1e3a8a;
+      --type-service-bg: rgba(22,163,74,.14);
+      --type-service-text: #166534;
+      --type-unknown-bg: rgba(100,116,139,.14);
+      --type-unknown-text: #334155;
+
+      --lic-permissive-bg: rgba(22,163,74,.14);
+      --lic-permissive-text: #166534;
+      --lic-notice-bg: rgba(91,141,239,.14);
+      --lic-notice-text: #1e3a8a;
+      --lic-copyleft-bg: rgba(217,119,6,.14);
+      --lic-copyleft-text: #92400e;
+      --lic-restricted-bg: rgba(214,45,79,.14);
+      --lic-restricted-text: #9f1239;
+      --lic-unknown-bg: rgba(100,116,139,.14);
+      --lic-unknown-text: #334155;
+      background: radial-gradient(1200px 600px at 10% -10%, #e8f0ff 0%, transparent 60%),
+                  radial-gradient(1000px 500px at 100% 0%, #efe9ff 0%, transparent 60%),
+                  var(--bg);
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 28px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(100,181,255,.16), rgba(124,92,255,.16));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 8px 0; font-size: 2rem; }
+    .sub { color: var(--muted); }
+    .section { margin: 18px 0 26px; }
+    .section h2 { margin: 0 0 10px; }
+    .chart-help {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+    .chart-controls {
+      display: flex;
+      gap: 8px;
+      margin: 0 0 10px;
+      flex-wrap: wrap;
+    }
+    .chart-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0 26px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .kpi .label { color: var(--muted); font-size: .82rem; }
+    .kpi .value { font-size: 1.45rem; font-weight: 700; margin-top: 6px; }
+    .sev-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .sev-mini {
+      border-radius: 8px;
+      padding: 6px 4px;
+      text-align: center;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: .85rem;
+    }
+    .card {
+      background: linear-gradient(180deg, var(--card) 0%, var(--card-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      overflow: hidden;
+    }
+    #chart { width: 100%; height: 560px; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    #componentsTable { table-layout: fixed; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: top; }
+    th { color: var(--th-text); position: sticky; top: 0; background: var(--th-bg); z-index: 1; }
+    #componentsTable th, #componentsTable td { overflow-wrap: anywhere; word-break: break-word; }
+    #componentsTable th:nth-child(4), #componentsTable td:nth-child(4) { width: 24%; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .filters input, .filters select {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .filters .hint { color: var(--muted); font-size: .82rem; text-align: right; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .76rem;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .sev-critical { background: var(--sev-critical-bg); color: var(--sev-critical-text); }
+    .sev-high { background: var(--sev-high-bg); color: var(--sev-high-text); }
+    .sev-medium { background: var(--sev-medium-bg); color: var(--sev-medium-text); }
+    .sev-low { background: var(--sev-low-bg); color: var(--sev-low-text); }
+    .sev-info { background: var(--sev-info-bg); color: var(--sev-info-text); }
+    .sev-unknown { background: var(--sev-unknown-bg); color: var(--sev-unknown-text); }
+    .src-nvd { background: var(--src-nvd-bg); color: var(--src-nvd-text); }
+    .src-github { background: var(--src-github-bg); color: var(--src-github-text); }
+    .src-internal { background: var(--src-internal-bg); color: var(--src-internal-text); }
+    .src-other { background: var(--src-other-bg); color: var(--src-other-text); }
+    .type-application { background: var(--type-application-bg); color: var(--type-application-text); }
+    .type-library { background: var(--type-library-bg); color: var(--type-library-text); }
+    .type-service { background: var(--type-service-bg); color: var(--type-service-text); }
+    .type-unknown { background: var(--type-unknown-bg); color: var(--type-unknown-text); }
+    .lic-permissive { background: var(--lic-permissive-bg); color: var(--lic-permissive-text); }
+    .lic-notice { background: var(--lic-notice-bg); color: var(--lic-notice-text); }
+    .lic-copyleft { background: var(--lic-copyleft-bg); color: var(--lic-copyleft-text); }
+    .lic-restricted { background: var(--lic-restricted-bg); color: var(--lic-restricted-text); }
+    .lic-unknown { background: var(--lic-unknown-bg); color: var(--lic-unknown-text); }
+    .footer { color: var(--muted); margin-top: 16px; font-size: .85rem; }
+    .error-panel {
+      border: 1px solid #7b2d3e;
+      border-radius: 12px;
+      padding: 14px;
+      color: #ffd7df;
+      background: rgba(123,45,62,.22);
+    }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #chart { height: 460px; }
+      .filters { grid-template-columns: 1fr; }
+      .filters .hint { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="appRoot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+  <script src="report-core.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyclonedx2report"
+version = "0.1.0"
+description = "CycloneDX JSON to interactive HTML report generator"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [
+  { name = "cyclonedx2report contributors" }
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent"
+]
+
+[project.scripts]
+cyclonedx2report = "cyclonedx2report.cli:main"
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cyclonedx2report*"]
+
+[tool.setuptools.package-data]
+cyclonedx2report = ["report.html", "report-core.js", "*.ico"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=cyclonedx2report --cov-report=term-missing --cov-fail-under=85"
